@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mundial 2026 - Los bélicos del voltaje</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- ESTILOS GENERALES --- */
+        :root {
+            --color-acento: #00ff87; 
+            --color-oscuro: #111111;
+            --color-blanco: #ffffff;
+            --fuente-principal: 'Poppins', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--fuente-principal); background-color: var(--color-oscuro); color: var(--color-blanco); overflow-x: hidden; }
+
+        /* --- NAVEGACIÓN FLOTANTE --- */
+        nav {
+            position: fixed; top: 0; width: 100%; padding: 20px 50px; display: flex;
+            justify-content: space-between; align-items: center;
+            background: rgba(17, 17, 17, 0.9); backdrop-filter: blur(10px); z-index: 1000;
+        }
+        .logo-equipo { font-size: 1.2rem; font-weight: 800; color: var(--color-acento); text-transform: uppercase; letter-spacing: 2px; }
+        .nav-links a { color: var(--color-blanco); text-decoration: none; margin-left: 30px; font-weight: 600; font-size: 0.9rem; text-transform: uppercase; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--color-acento); }
+
+        /* --- SECCIÓN HERO (PORTADA) --- */
+        #inicio {
+            height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1518605368461-1ee7c5320697?q=80&w=2000&auto=format&fit=crop') center/cover no-repeat;
+            padding: 0 20px;
+        }
+        #inicio h1 { font-size: 5rem; font-weight: 900; text-transform: uppercase; line-height: 1.1; margin-bottom: 20px; color: var(--color-acento); }
+        #inicio p { font-size: 1.2rem; font-weight: 300; max-width: 600px; margin-bottom: 30px; }
+        
+        .btn-principal {
+            padding: 15px 40px; background-color: var(--color-acento); color: var(--color-oscuro); text-decoration: none;
+            font-weight: 800; font-size: 1.1rem; border-radius: 50px; text-transform: uppercase; transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .btn-principal:hover { transform: scale(1.05); box-shadow: 0 10px 20px rgba(0, 255, 135, 0.3); }
+
+        /* --- SECCIONES (Grupos y Estadios) --- */
+        .seccion { padding: 100px 5%; background-color: var(--color-oscuro); text-align: center; }
+        .seccion-alt { background-color: #1a1a1a; }
+        
+        .titulo-seccion { font-size: 3rem; font-weight: 800; margin-bottom: 60px; color: var(--color-blanco); }
+        .titulo-seccion span { color: var(--color-acento); }
+
+        /* --- TARJETAS DE EQUIPOS --- */
+        .grid-equipos { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; }
+        .tarjeta-equipo { background: #222; border-radius: 20px; overflow: hidden; text-align: left; transition: transform 0.4s ease; box-shadow: 0 15px 35px rgba(0,0,0,0.5); position: relative; display: flex; flex-direction: column;}
+        .tarjeta-equipo:hover { transform: translateY(-10px); border-bottom: 4px solid var(--color-acento); }
+        
+        .tarjeta-portada { height: 120px; background: url('https://images.unsplash.com/photo-1556056504-5c7696c4c28d?q=80&w=800&auto=format&fit=crop') center/cover; position: relative; }
+        .bandera-flotante { width: 70px; height: 70px; border-radius: 50%; border: 4px solid #222; position: absolute; bottom: -35px; left: 20px; object-fit: cover; }
+        .tarjeta-cuerpo { padding: 45px 20px 20px 20px; flex-grow: 1; display: flex; flex-direction: column; }
+        .tarjeta-cuerpo h3 { font-size: 1.8rem; margin-bottom: 10px; color: var(--color-blanco); }
+        
+        /* Jugadores */
+        .info-jugadores { margin-top: 15px; border-top: 1px solid #333; padding-top: 15px; flex-grow: 1;}
+        .info-jugadores h4 { color: var(--color-acento); font-size: 0.9rem; text-transform: uppercase; margin-bottom: 15px; }
+        .jugador { display: flex; align-items: center; margin-bottom: 15px; }
+        .jugador img { width: 50px; height: 50px; border-radius: 50%; margin-right: 15px; object-fit: cover; border: 2px solid #555; }
+        .jugador-nombres p { font-size: 1rem; font-weight: 600; margin: 0; }
+        .jugador-nombres span { font-size: 0.8rem; color: #aaa; }
+
+        /* --- TARJETAS DE ESTADIOS --- */
+        .grid-estadios { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; }
+        .tarjeta-estadio { background: #0a0a0a; border-radius: 15px; overflow: hidden; box-shadow: 0 10px 20px rgba(0,0,0,0.3); transition: transform 0.3s; display: flex; flex-direction: column; }
+        .tarjeta-estadio:hover { transform: scale(1.03); border-bottom: 3px solid var(--color-acento); }
+        .tarjeta-estadio img { width: 100%; height: 200px; object-fit: cover; }
+        .info-estadio { padding: 20px; text-align: left; display: flex; flex-direction: column; flex-grow: 1; }
+        .info-estadio h3 { color: var(--color-acento); font-size: 1.5rem; margin-bottom: 5px; }
+        .info-estadio p { color: #ccc; font-size: 0.9rem; margin-bottom: 15px; flex-grow: 1; }
+
+        /* --- BOTONES / HIPERVÍNCULOS ESTILO CANVA --- */
+        .btn-enlace {
+            display: block; text-align: center; margin-top: 15px; padding: 12px;
+            border: 1px solid var(--color-acento); color: var(--color-acento);
+            text-decoration: none; border-radius: 8px; font-weight: 600; transition: all 0.3s;
+        }
+        .btn-enlace:hover { background-color: var(--color-acento); color: var(--color-oscuro); }
+
+        /* --- REPRODUCTOR DE MÚSICA FLOTANTE --- */
+        .reproductor-flotante {
+            position: fixed; bottom: 30px; right: 30px; background: var(--color-acento); color: var(--color-oscuro);
+            padding: 15px 25px; border-radius: 50px; font-weight: 800; cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,255,135,0.4); z-index: 1000; display: flex; align-items: center; gap: 10px; transition: transform 0.2s;
+        }
+        .reproductor-flotante:hover { transform: scale(1.05); }
+
+        /* --- PIE DE PÁGINA --- */
+        footer { background-color: #050505; padding: 40px 20px; text-align: center; border-top: 1px solid #222; }
+        footer h2 { color: var(--color-acento); font-size: 1.5rem; margin-bottom: 10px; }
+        footer p { color: #666; font-size: 0.9rem; }
+
+        @media (max-width: 768px) {
+            #inicio h1 { font-size: 3rem; }
+            .nav-links { display: none; }
+            nav { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="musica-fondo" loop>
+        <source src="f.mpeg" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+    </audio>
+
+    <div class="reproductor-flotante" onclick="toggleMusica()">
+        <span id="icono-musica">▶️</span> <span id="texto-musica">Reproducir Música</span>
+    </div>
+
+    <nav>
+        <div class="logo-equipo">⚡ Los bélicos del voltaje</div>
+        <div class="nav-links">
+            <a href="#inicio">Inicio</a>
+            <a href="#grupo-a">Equipos</a>
+            <a href="#estadios">Estadios</a>
+        </div>
+    </nav>
+
+    <section id="inicio">
+        <h1>Mundial 2026</h1>
+        <p>Conoce a los equipos del Grupo A, a sus estrellas y los majestuosos estadios donde se jugará la Copa.</p>
+        <a href="#grupo-a" class="btn-principal">Ver Equipos</a>
+    </section>
+
+    <section id="grupo-a" class="seccion">
+        <h2 class="titulo-seccion">Equipos del <span>Grupo A</span></h2>
+        
+        <div class="grid-equipos">
+            
+            <div class="tarjeta-equipo">
+                <div class="tarjeta-portada">
+                    <img src="https://flagcdn.com/w320/mx.png" alt="Bandera México" class="bandera-flotante">
+                </div>
+                <div class="tarjeta-cuerpo">
+                    <h3>México</h3>
+                    <div class="info-jugadores">
+                        <h4>Jugadores Clave</h4>
+                        <div class="jugador">
+                            <img src="s.jpeg" alt="Foto Jugador">
+                            <div class="jugador-nombres">
+                                <p>Santi Giménez</p><span>Delantero</span>
+                            </div>
+                        </div>
+                        <div class="jugador">
+                            <img src="e.jpeg" alt="Foto Jugador">
+                            <div class="jugador-nombres">
+                                <p>Edson Álvarez</p><span>Mediocampista</span>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="https://miseleccion.mx/" target="_blank" class="btn-enlace">Visitar Sitio Oficial</a>
+                </div>
+            </div>
+
+            <div class="tarjeta-equipo">
+                <div class="tarjeta-portada">
+                    <img src="https://flagcdn.com/w320/za.png" alt="Bandera Sudáfrica" class="bandera-flotante">
+                </div>
+                <div class="tarjeta-cuerpo">
+                    <h3>Sudáfrica</h3>
+                    <div class="info-jugadores">
+                        <h4>Jugadores Clave</h4>
+                        <div class="jugador">
+                            <img src="f1.jpeg" alt="Foto Jugador">
+                            <div class="jugador-nombres">
+                                <p>Percy Tau</p><span>Delantero</span>
+                            </div>
+                        </div>
+                        <div class="jugador">
+                            <img src="f2.jpeg" alt="Foto Jugador">
+                            <div class="jugador-nombres">
+                                <p>Ronwen Williams</p><span>Portero</span>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="https://www.safa.net/" target="_blank" class="btn-enlace">Visitar Sitio Oficial</a>
+                </div>
+            </div>
+
+            <div class="tarjeta-equipo">
+                <div class="tarjeta-portada">
+                    <img src="https://flagcdn.com/w320/kr.png" alt="Bandera Corea" class="bandera-flotante">
+                </div>
+                <div class="tarjeta-cuerpo">
+                    <h3>Corea del Sur</h3>
+                    <div class="info-jugadores">
+                        <h4>Jugadores Clave</h4>
+                        <div class="jugador">
+                            <img src="s1.jpeg" alt="Foto Jugador">
+                            <div class="jugador-nombres">
+                                <p>Son Heung-min</p><span>Delantero</span>
+                            </div>
+                        </div>
+                        <div class="jugador">
+                            <img src="s2.jpeg" alt="Foto Jugador">
+                            <div class="jugador-nombres">
+                                <p>Kim Min-jae</p><span>Defensa</span>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="https://www.kfa.or.kr/" target="_blank" class="btn-enlace">Visitar Sitio Oficial</a>
+                </div>
+            </div>
+
+            <div class="tarjeta-equipo">
+                <div class="tarjeta-portada">
+                    <img src="https://flagcdn.com/w320/cz.png" alt="Bandera Rep Checa" class="bandera-flotante">
+                </div>
+                <div class="tarjeta-cuerpo">
+                    <h3>República Checa</h3>
+                    <div class="info-jugadores">
+                        <h4>Jugadores Clave</h4>
+                        <div class="jugador">
+                            <img src="c1.jpeg" alt="Foto Jugador">
+                            <div class="jugador-nombres">
+                                <p>Patrik Schick</p><span>Delantero</span>
+                            </div>
+                        </div>
+                        <div class="jugador">
+                            <img src="c2.jpeg" alt="Foto Jugador">
+                            <div class="jugador-nombres">
+                                <p>Tomáš Souček</p><span>Mediocampista</span>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="https://www.fotbal.cz/" target="_blank" class="btn-enlace">Visitar Sitio Oficial</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="estadios" class="seccion seccion-alt">
+        <h2 class="titulo-seccion">Estadios <span>Sedes</span></h2>
+        
+        <div class="grid-estadios">
+            <div class="tarjeta-estadio">
+                <img src="e1.jpeg" alt="Estadio Azteca">
+                <div class="info-estadio">
+                    <h3>Estadio Azteca</h3>
+                    <p>📍 Ciudad de México, México | Capacidad: 83,000</p>
+                    <a href="https://estadioazteca.com.mx/" target="_blank" class="btn-enlace">Ir a página del Estadio</a>
+                </div>
+            </div>
+            <div class="tarjeta-estadio">
+                <img src="e2.jpeg" alt="Estadio Akron">
+                <div class="info-estadio">
+                    <h3>Estadio Akron</h3>
+                    <p>📍 Guadalajara, México | Capacidad: 48,000</p>
+                    <a href="https://www.estadioakron.mx/" target="_blank" class="btn-enlace">Ir a página del Estadio</a>
+                </div>
+            </div>
+            <div class="tarjeta-estadio">
+                <img src="e3.jpeg" alt="Estadio BBVA">
+                <div class="info-estadio">
+                    <h3>Estadio BBVA</h3>
+                    <p>📍 Monterrey, México | Capacidad: 53,500</p>
+                    <a href="https://www.estadiobbva.mx/" target="_blank" class="btn-enlace">Ir a página del Estadio</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <h2>⚡ Los bélicos del voltaje</h2>
+        <p>Proyecto escolar sobre el Mundial 2026. Diseñado con HTML, CSS y JS.</p>
+    </footer>
+
+    <script>
+        var reproductor = document.getElementById("musica-fondo");
+        var icono = document.getElementById("icono-musica");
+        var texto = document.getElementById("texto-musica");
+        var reproduciendo = false;
+
+        function toggleMusica() {
+            if (reproduciendo) {
+                reproductor.pause();
+                icono.innerText = "▶️";
+                texto.innerText = "Reproducir Música";
+                reproduciendo = false;
+            } else {
+                reproductor.play();
+                icono.innerText = "⏸️";
+                texto.innerText = "Pausar Música";
+                reproduciendo = true;
+            }
+        }
+    </script>
+</body>
+</html>
